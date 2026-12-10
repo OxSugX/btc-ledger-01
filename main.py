@@ -70,12 +70,12 @@ def decide(line):
         held = pending[0] == "buy"
     view[1] = held
     view[2] = None
-    closes.append(int(close))
+    k = int(close)
+    closes.append(k)
     n = len(closes)
     if n < MA_LEN or n >= LAST_LINE:
         return HOLD
     ma = sum(closes[-MA_LEN:]) // MA_LEN
-    k = int(close)
     if not held:
         # Exact integer test for k > ma * 1.01: k * 10000 > ma * 10100.
         if k * 10000 > ma * (10000 + THRESHOLD_BP):
